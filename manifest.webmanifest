@@ -1,0 +1,10 @@
+{
+  "name": "ファーストブロッキングタイミングの評価",
+  "short_name": "Blocking Demo",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1623",
+  "theme_color": "#0e1623",
+  "lang": "ja"
+}
