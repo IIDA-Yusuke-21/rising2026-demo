@@ -437,6 +437,7 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
     this.block = null;
     this.lastDetail = null;
     this.track = method === 'gnn';
+    this.pairW = null; // ノード対の重み（null = すべて 1．setPairWeights で要求の発生確率 × P を与える）
     // 作業用
     var maxC = topo.maxR * W;
     this._cJ = new Int32Array(maxC); this._cW = new Int32Array(maxC); this._cM = new Float64Array(maxC);
@@ -454,6 +455,7 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
       for (var w = 0; w < W; w++) this.recomputePlane(w);
     }
   }
+  Net.prototype.setPairWeights = function (wq) { this.pairW = wq ? Float64Array.from(wq) : null; };
   Net.prototype.freeLo = function (w) { return ~(this.occLo[w] | this.cutLo); };
   Net.prototype.freeHi = function (w) { return ~(this.occHi[w] | this.cutHi) & this.topo.ALL_HI; };
   Net.prototype.isCut = function (e) { return e < 32 ? (this.cutLo >>> e) & 1 : (this.cutHi >>> (e - 32)) & 1; };
@@ -544,7 +546,7 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
     var cJ = this._cJ, cW = this._cW, cM = this._cM, mTmp = this._mTmp;
     var planeF = this.planeF, fTot = this.fTot, solver = this.solver;
     var L = t.L, PW = this.PW, bits = this.lpBits, acc = this._acc;
-    var nc = 0, bestM = Infinity;
+    var nc = 0, bestM = Infinity, pw = this.pairW;
     for (var j = 0; j < n; j++) {
       var ri = s + j, rlo = t.rLo[ri], rhi = t.rHi[ri], lk = t.rLinks[ri], h = lk.length;
       for (w = 0; w < W; w++) {
@@ -569,7 +571,7 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
               var fq = planeF[base + q];
               var f2 = solver.get(q, nlo, nhi);
               if (f2 !== fq) {
-                m += (fq - f2) / fTot[q];
+                m += pw === null ? (fq - f2) / fTot[q] : pw[q] * (fq - f2) / fTot[q];
                 if (m > lim) { m = Infinity; break scan; }
               }
             }
@@ -737,6 +739,7 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
     this.nReq = 0;
     this.venues = [];
     this.venuePairs = null;
+    this.weightByTraffic = !!opt.weightByTraffic; // true：提案手法の減少率を要求の発生確率で重み付けする
     this.cutLo = 0; this.cutHi = 0;
     this.hooks = opt.hooks || null;
     this.wantDetail = false;
@@ -766,13 +769,24 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
   };
   Race.prototype.setVenues = function (venues) {
     this.venues = venues.slice();
-    if (venues.length === 0) { this.venuePairs = null; return; }
+    if (venues.length === 0) { this.venuePairs = null; this._applyWeights(); return; }
     var set = {}, list = [], self = this;
     venues.forEach(function (v) {
       self.topo.pairsOf[v].forEach(function (k) { if (!set[k]) { set[k] = 1; list.push(k); } });
     });
     list.sort(function (a, b) { return a - b; });
     this.venuePairs = list;
+    this._applyWeights();
+  };
+  // 重み = 対 q の要求の発生確率 × P（一様なら全対 1）．_gen と同じ分布：4 割を会場の対から，6 割を全対から一様に
+  Race.prototype._applyWeights = function () {
+    var P = this.topo.P, wq = null;
+    if (this.weightByTraffic && this.venuePairs && this.venuePairs.length > 0) {
+      wq = new Float64Array(P).fill(0.6);
+      var extra = 0.4 * P / this.venuePairs.length;
+      for (var i = 0; i < this.venuePairs.length; i++) wq[this.venuePairs[i]] += extra;
+    }
+    for (var n = 0; n < this.nets.length; n++) if (this.nets[n].track) this.nets[n].setPairWeights(wq);
   };
   Race.prototype.isCut = function (e) { return e < 32 ? (this.cutLo >>> e) & 1 : (this.cutHi >>> (e - 32)) & 1; };
   Race.prototype.setCut = function (e, on) {
@@ -876,15 +890,20 @@ const nm=i=>D.nodes[i].ja;
 const pairText=k=>`${nm(D.pairs[k][0])}↔${nm(D.pairs[k][1])}`;
 
 /* ---------- simulation: identical request sequence to both controllers (engine.js Race) ---------- */
-const S={paused:true,load:LOADS[0],seed:20261201,snapAt:0};
+const S={paused:true,load:LOADS[0],hot:false,seed:20261201,snapAt:0};
+let HOT=-1;                                              // the city that draws the traffic in the concentrated pattern (Tokyo)
 function newSide(){return {snap:null,snapNew:true,flash:[],streaks:[]}}
 function start(){
   S.sides=[newSide(),newSide()];S.done=null;
-  S.race=new ENG.Race(TOPO,{W,A:S.load.A,seed:S.seed++,solver:SOLVER,hooks:{
+  S.race=new ENG.Race(TOPO,{W,A:S.load.A,seed:S.seed++,solver:SOLVER,weightByTraffic:true,hooks:{
     add:(i,lp)=>{const b=S.sides[i],c=D.cand[lp.k][lp.j];if(b.streaks.length<40)b.streaks.push({n:c.n,p:lp.w,a:0});b.flash.push({l:c.l,p:lp.w,a:0})},
     detail:(i,d)=>{const b=S.sides[i];b.snap=mkSnap(i,d);b.snapNew=true}
   }});
+  setPattern(S.hot);
 }
+// traffic pattern: uniform over all city pairs, or 4 in 10 requests to/from Tokyo (engine.js setVenues);
+// the proposed controller weights each pair's loss by this distribution (JOCN Eq. (2), T(s,d))
+function setPattern(hot){S.hot=hot;S.race.setVenues(hot?[HOT]:[])}
 
 /* ---------- what each controller looks at: the metric it ranks the candidates by ---------- */
 function mkSnap(i,d){
@@ -919,6 +938,10 @@ function candHTML(i){
   if(!sn.pick)h+=`<div style="color:var(--bad);font-size:inherit;line-height:1.4;padding:2px">どの候補にも共通の空き波長なし → 棄却</div>`;
   return h;
 }
+
+function drawHot(c,x,y,s,now){c.save();c.translate(x,y);const ph=(now/1100)%1;
+  for(const k of [0,0.5]){const q=(ph+k)%1;c.strokeStyle=`rgba(255,222,186,${0.75*(1-q)})`;c.lineWidth=1.2;c.beginPath();c.arc(0,0,s*(0.8+2.2*q),0,7);c.stroke()}
+  c.font=`500 ${Math.max(8,s*1.5)}px "Noto Sans JP",sans-serif`;c.fillStyle='#ffdeba';c.textAlign='left';c.textBaseline='middle';c.fillText('集中',s*1.6,-s*1.6);c.restore()}
 
 /* ---------- drawing ---------- */
 const used=(net,l,p)=>net.linkLp[l*W+p]!==null;
@@ -979,6 +1002,7 @@ function draw(cv,i){
         if(!started){c.moveTo(X(p0[0]),Y(p0[1]));started=true}c.lineTo(X(p1[0]),Y(p1[1]))}acc+=d}
     c.stroke();c.shadowBlur=0}
   c.globalCompositeOperation='source-over';
+  if(S.hot&&HOT>=0){const q=NP[HOT];drawHot(c,X(q[0]),Y(q[1]),w>300?7:5,performance.now())}
   // nodes
   const ends=net.block?D.pairs[net.block.k]:[];
   D.nodes.forEach((n,i)=>{const [x,y]=NP[i];const on=ends.includes(i);
@@ -1032,12 +1056,14 @@ function shell(){
       <div class="cond" id="condbox">
       <div class="dh"><span class="eyebrow">条件を変更</span><button class="b sm" id="dlg-x">閉じる</button></div>
       <div class="seg">${LOADS.map(l=>`<button class="b" data-load="${l.id}">${l.name}<small>負荷：${l.A}</small></button>`).join('')}</div>
+      <div class="seg"><button class="b" data-pat="u">一様<small>全都市対に均等</small></button><button class="b" data-pat="h">一極集中<small>要求の4割が東京発着</small></button></div>
       </div>
     </div>
    </div>
   </div>
   <dialog class="dlg" id="dlg" aria-label="条件を変更"><div class="dbody" id="dlgbody"></div></dialog>`;
   document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{S.load=LOADS.find(l=>l.id===b.dataset.load);S.race.setLoad(S.load.A);sync()});
+  document.querySelectorAll('[data-pat]').forEach(b=>b.onclick=()=>{setPattern(b.dataset.pat==='h');sync()});
   const dlg=$('#dlg');
   $('#cond').onclick=()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
   const closeDlg=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
@@ -1057,6 +1083,7 @@ function shell(){
   sync();
 }
 function sync(){document.querySelectorAll('[data-load]').forEach(b=>b.setAttribute('aria-pressed',S.load.id===b.dataset.load));
+  document.querySelectorAll('[data-pat]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.pat==='h')===S.hot));
   $('#play').textContent=S.paused?'▶ 再生':'■ 一時停止';$('#play').setAttribute('aria-pressed',S.paused)}
 function ui(){
   const R=S.race,[r,g]=R.nets;
@@ -1090,7 +1117,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 function boot(){
-  D=DATA;TOPO=ENG.prepare(D);SOLVER=new ENG.Solver(TOPO);
+  D=DATA;TOPO=ENG.prepare(D);SOLVER=new ENG.Solver(TOPO);HOT=D.nodes.findIndex(n=>n.code==='TKYE');
   COAST=COAST_DATA.polygons.map(pl=>pl.map(q=>proj(q[0],q[1])));
   COAST=COAST.map(pl=>pl.some(q=>q[1]>900)?pl.map(toInset):pl);
   const TK=proj(35.68,139.77);NP=D.nodes.map(n=>{const p=proj(n.lat,n.lon),d=Math.hypot(p[0]-TK[0],p[1]-TK[1]);const f=d<190?1.9:1;if(n.code==='NAHA')return toInset(p);return [TK[0]+(p[0]-TK[0])*f,TK[1]+(p[1]-TK[1])*f]});
