@@ -922,7 +922,7 @@ const chName=p=>`λ${p+1}`;
 const viaText=(k,r)=>{const c=D.cand[k][r],n=c.n.map(i=>D.nodes[i].ja);return c.h===1?'直通':`${n.slice(1,-1).slice(0,2).join('・')}${c.h>3?'…':''}経由`};
 function candHTML(i){
   const b=S.sides[i],sn=b.snap,isG=i===1;
-  const sub=isG?'指標：最大フローの減少量':'指標：リンク残余容量（混雑度）';
+  const sub=isG?'指標：最大フローの減少量':'指標：リンク混雑度';
   if(!sn)return `<div class="ch">候補の評価 · 要求待ち</div><div class="cs">${sub}</div>`+[1,2,3].map(i=>`<div class="cr"><span class="cn">${i}</span><span class="cv" style="color:var(--ink3)">—</span><span class="cb"><i style="width:0"></i></span><span class="cx">—</span><span></span></div>`).join('')+(isG?`<div class="cr rdp" style="opacity:.5"><span class="cn">従</span><span class="cv" style="color:var(--ink3)">従来手法の選択</span><span class="cb"><i style="width:0"></i></span><span class="cx">—</span><span></span></div>`:'');
   const list=sn.list.slice(0,3);
   const vals=list.map(x=>isG?Math.max(0,x.met):x.score),mx=Math.max(...vals,1e-9);
