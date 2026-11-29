@@ -43,7 +43,7 @@ canvas.map{display:block;width:100%}
 .cand .cv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cand .cb{height:5px;background:#1a283d;border-radius:1px;position:relative}.cand .cb i{position:absolute;left:0;top:0;bottom:0;background:#7f9bd0;border-radius:1px}
 .cand .cx{text-align:right}.cand .ok{color:var(--cyan)}
-@media (min-width:820px){.cand{font-size:11px;padding:8px 9px;gap:3px}.cand .ch{font-size:11.5px}.cand .cs{font-size:10px}.cand .cr{grid-template-columns:14px 1fr 20% 38px 10px;gap:5px;padding:2px 4px}.cand .cb{height:7px}}
+@media (min-width:820px){.cand{font-size:11px;padding:8px 9px;gap:3px}.cand .ch{font-size:11.5px}.cand .cs{font-size:10px}.cand .cr{grid-template-columns:14px 1fr 14% 38px 10px;gap:5px;padding:2px 4px}.cand .cb{height:7px}}
 canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
 .race{display:flex;flex-direction:column;gap:7px}
 .lane{display:grid;grid-template-columns:44px 1fr 64px;align-items:center;gap:8px;font-size:12px}
@@ -108,14 +108,14 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
 .cnt .u{font-size:11px;color:var(--ink2)}
 .cnt .st{font-family:var(--f-mono);font-size:10px;margin-top:3px;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
 .cnt .tm{color:var(--ink3)} .cnt .bk{color:var(--bad);font-family:"Noto Sans JP",sans-serif;font-size:11px} .cnt .why{color:var(--ink2);font-family:"Noto Sans JP",sans-serif;font-size:9.5px;text-align:right}
-@media (min-width:820px){.ctl{left:10px;top:10px;padding:9px 10px}.ctl .t{font-size:11px}.ctl .s{font-size:9px}.cnt .big{font-size:44px}.cnt .u{font-size:13px}.cnt .st{font-size:11px}.cnt .bk{font-size:13px}.cnt .why{font-size:11px}}
+@media (min-width:820px){.ctl{left:10px;top:10px;padding:9px 10px;width:62%}.ctl .t{font-size:11px}.ctl .s{font-size:9px}.cnt .big{font-size:44px}.cnt .u{font-size:13px}.cnt .st{font-size:11px}.cnt .bk{font-size:13px}.cnt .why{font-size:11px}}
 @media (max-width:819px){
   .duel{grid-template-columns:1fr 1fr;gap:6px}
   .mh{padding:5px 6px;gap:5px}.mh .ds{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.mh .tag{font-size:10px;padding:0 5px}.mh .nm{font-size:13px}
   .ctl{position:static;width:auto;border:0;border-top:1px solid var(--line);border-radius:0;padding:5px 5px 6px;background:rgba(11,18,30,.6)}
   .ctl .t{font-size:7.5px;letter-spacing:.04em}.ctl .s{display:none}
   .cand{font-size:8px}.cand .ch{font-size:8.5px}.cand .cs{font-size:7.5px}
-  .cand .cr{grid-template-columns:9px 1fr 16% 24px 7px;gap:2px;padding:1px 1px}.cand .cb{height:4px}
+  .cand .cr{grid-template-columns:9px 1fr 12% 24px 7px;gap:2px;padding:1px 1px}.cand .cb{height:4px}
   .cnt{right:5px;bottom:5px}.cnt .big{font-size:22px}.cnt .u{font-size:9px}.cnt .st{font-size:8px}.cnt .bk{font-size:9px}.cnt .why{display:none}
 }
 
@@ -126,15 +126,6 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
 .mh-rd .tag,.mh-rd .nm{color:var(--rd)}.mh-gnn .tag,.mh-gnn .nm{color:var(--gnn)}
 @media (min-width:820px){.mh{padding:8px 12px}.mh .tag{font-size:12px}.mh .nm{font-size:15px}.mh .ds{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.cand .lgs{display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:calc(var(--lgn,7) * 1.45em + (var(--lgn,7) - 1) * 1px + 2px);overflow:hidden}
-.cand .lg{display:grid;grid-template-columns:3.6em auto 2.4em minmax(0,1fr);gap:5px;align-items:baseline;font-family:var(--f-mono);color:var(--ink2);white-space:nowrap;line-height:1.45}
-.cand .lg span{overflow:hidden;text-overflow:ellipsis}
-.cand .lg .lt{color:var(--ink3);text-align:right}
-.cand .lg .lw{text-align:left}
-.cand .lg.new{color:var(--ink)}
-.cand .lg.bad{color:var(--bad);font-weight:500}
-.cand .lg.bad .lr{grid-column:3 / 5}
-@media (max-width:819px){.cand .lg{grid-template-columns:3.3em auto 2.2em minmax(0,1fr);gap:3px}}
 .pinfo{display:flex;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.55;color:var(--ink2);border-left:2px solid var(--line);padding-left:10px;margin:2px 0 6px}
 .pinfo .pt{color:var(--ink);font-weight:500}.pinfo .ps{font-weight:400;color:var(--ink2)}.pinfo .pa{font-size:11.5px;color:var(--ink3)}
 @media (min-width:820px){.pinfo{font-size:14px}.pinfo .pa{font-size:12.5px}}
@@ -145,10 +136,6 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
   .ctl{position:absolute;left:4px;top:4px;width:68%;border:1px solid #2a3a55;border-radius:3px;padding:4px 5px;background:rgba(11,18,30,.8)}
   .ctl .t{font-size:7.5px;letter-spacing:.04em}
   .ctl .cand .cs{font-size:7px;margin-bottom:0}
-  .ctl .cand .lg{display:flex;gap:3px;font-size:7.5px;overflow:hidden}
-  .ctl .cand .lg>span{flex:none}
-  .ctl .cand .lg>span:last-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .ctl .cand .lg .lt{text-align:left}
 }
 /* condition dialog */
 .playrow{grid-template-columns:1.2fr 1fr 1.2fr}
@@ -166,7 +153,7 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
 .res-m .hi{font-family:var(--f-mono);font-size:20px;color:var(--gnn)}
 .dock{display:flex;flex-direction:column;gap:9px}
 .resbar{display:none;flex-direction:column;gap:8px;border:1px solid var(--cyan);border-radius:4px;padding:10px;background:#14293a}
-.ctrl.done .resbar{display:flex}.ctrl.done .playrow{display:none}.ctrl.done #toolhint{display:none}
+.ctrl.done .resbar{display:flex}.ctrl.done .playrow{display:none}
 .resbar .res-m{font-size:13.5px;line-height:1.7}
 @media (min-width:820px){#res-cond{display:none}}
 @media (max-width:819px){
@@ -177,7 +164,6 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
   .resbar .res-m{font-size:12.5px;line-height:1.6}
   .resbar .res-m .hi{font-size:17px}
   .resbar .b{padding:10px 4px;font-size:13px}
-  .ctrl #toolhint{bottom:calc(var(--dockh,64px) + 6px)}
 }
 .card{transition:border-color .3s}
 .card.stopped{border-color:var(--bad);animation:blkflash 1.1s ease-out 2}
@@ -193,14 +179,11 @@ canvas.grid{display:block;width:100%;border-top:1px solid var(--line)}
 .dlg .dbody{display:flex;flex-direction:column;gap:9px;padding:12px}
 .dlg .dh{display:flex;justify-content:space-between;align-items:center}
 .dlg .dh .b{padding:6px 12px}
-#toolhint{cursor:pointer}
-#toolhint:empty{display:none}
 @media (max-width:819px){
   .dlg{margin:auto 0 0;width:100%;max-height:85vh;border-radius:10px 10px 0 0;border-bottom:0}
   .dlg .dbody{padding:14px 14px calc(16px + env(safe-area-inset-bottom))}
   .playrow .b{font-size:13px;padding:10px 4px}
   .ctrl{border:0;padding:0;background:none}
-  #toolhint{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:6;margin:0;padding:7px 10px;border:1px solid var(--bad);border-radius:4px;background:rgba(42,26,34,.96);color:var(--ink);font-size:11.5px}
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -893,52 +876,49 @@ const nm=i=>D.nodes[i].ja;
 const pairText=k=>`${nm(D.pairs[k][0])}↔${nm(D.pairs[k][1])}`;
 
 /* ---------- simulation: identical request sequence to both controllers (engine.js Race) ---------- */
-const S={paused:true,cuts:new Set(),venues:[],tool:null,load:LOADS[0],seed:20261201,snapAt:0};
-function newSide(){return {log:[],logDirty:true,flash:[],streaks:[]}}
-const LOG_KEEP=24;
-function pushLog(b,e){b.log.push(e);if(b.log.length>LOG_KEEP)b.log.shift();b.logDirty=true}
+const S={paused:true,load:LOADS[0],seed:20261201,snapAt:0};
+function newSide(){return {snap:null,snapNew:true,flash:[],streaks:[]}}
 function start(){
   S.sides=[newSide(),newSide()];S.done=null;
   S.race=new ENG.Race(TOPO,{W,A:S.load.A,seed:S.seed++,solver:SOLVER,hooks:{
-    add:(i,lp)=>{const b=S.sides[i],c=D.cand[lp.k][lp.j];if(b.streaks.length<40)b.streaks.push({n:c.n,p:lp.w,a:0});b.flash.push({l:c.l,p:lp.w,a:0});pushLog(b,{n:lp.req+1,k:lp.k,j:lp.j,w:lp.w})},
-    block:(i,bl)=>pushLog(S.sides[i],{n:bl.req+1,k:bl.k,bad:true})
+    add:(i,lp)=>{const b=S.sides[i],c=D.cand[lp.k][lp.j];if(b.streaks.length<40)b.streaks.push({n:c.n,p:lp.w,a:0});b.flash.push({l:c.l,p:lp.w,a:0})},
+    detail:(i,d)=>{const b=S.sides[i];b.snap=mkSnap(i,d);b.snapNew=true}
   }});
-  for(const l of S.cuts)S.race.setCut(l,true);
-  S.race.setVenues(S.venues);
 }
-function toggleCut(l){if(S.cuts.has(l))S.cuts.delete(l);else S.cuts.add(l);S.race.setCut(l,S.cuts.has(l))}
-function toggleVenue(n){const i=S.venues.indexOf(n);if(i>=0)S.venues.splice(i,1);else{if(S.venues.length>=3)S.venues.shift();S.venues.push(n)}S.race.setVenues(S.venues)}
 
-/* ---------- request log: what each controller has processed ---------- */
+/* ---------- what each controller looks at: the metric it ranks the candidates by ---------- */
+function mkSnap(i,d){
+  if(!d)return null;
+  const pick=d.choice?[d.choice.j,d.choice.w]:null;
+  // conventional: sum over the route's links of W / free wavelengths (link residual capacity)
+  if(d.method==='caff')return {k:d.k,pick,list:(d.top||[]).map(x=>({r:x.j,w:x.w,score:x.v}))};
+  // proposed: best channel per route, sorted by the max-flow (residual capacity) it would take away
+  const net=S.race.nets[i],nc=d.ncand||0,by=new Map();
+  for(let q=0;q<nc;q++){const r=net._cJ[q],m=net._cM[q];const c=by.get(r);if(!c||m<c.met)by.set(r,{r,w:net._cW[q],met:m})}
+  if(pick){const c=by.get(pick[0]);if(c){c.w=pick[1];c.met=d.choice.m}}
+  const list=[...by.values()].sort((a,b)=>(a.met-b.met)||(a.r===pick?.[0]?-1:b.r===pick?.[0]?1:0));
+  return {k:d.k,pick,list,rdPick:d.caff?{r:d.caff.j,w:d.caff.w,met:d.caff.v}:null};
+}
 const chName=p=>`λ${p+1}`;
 const viaText=(k,r)=>{const c=D.cand[k][r],n=c.n.map(i=>D.nodes[i].ja);return c.h===1?'直通':`${n.slice(1,-1).slice(0,2).join('・')}${c.h>3?'…':''}経由`};
-function logHTML(i){
-  const b=S.sides[i],n=window.innerWidth<820?4:7,rows=b.log.slice(-n);
-  let h=`<div class="cs">処理した要求のログ</div><div class="lgs" style="--lgn:${n}">`;
-  if(!rows.length)h+=`<div class="lg"><span class="lt">—</span><span style="color:var(--ink3)">要求待ち</span></div>`;
-  rows.forEach((e,q)=>{const age=rows.length-1-q,op=Math.max(0.35,1-age*0.11).toFixed(2),ts='#'+e.n;
-    h+=e.bad?`<div class="lg bad"><span class="lt">${ts}</span><span>${pairText(e.k)}</span><span class="lr">棄却</span></div>`
-      :`<div class="lg${age===0?' new':''}" style="opacity:${op}"><span class="lt">${ts}</span><span>${pairText(e.k)}</span><span class="lw">${chName(e.w)}</span><span>${viaText(e.k,e.j)}</span></div>`});
-  return h+'</div>';
+function candHTML(i){
+  const b=S.sides[i],sn=b.snap,isG=i===1;
+  const sub=isG?'指標：最大フローの減少量':'指標：リンク残余容量（混雑度）';
+  if(!sn)return `<div class="ch">候補の評価 · 要求待ち</div><div class="cs">${sub}</div>`+[1,2,3].map(i=>`<div class="cr"><span class="cn">${i}</span><span class="cv" style="color:var(--ink3)">—</span><span class="cb"><i style="width:0"></i></span><span class="cx">—</span><span></span></div>`).join('')+(isG?`<div class="cr rdp" style="opacity:.5"><span class="cn">従</span><span class="cv" style="color:var(--ink3)">従来手法の選択</span><span class="cb"><i style="width:0"></i></span><span class="cx">—</span><span></span></div>`:'');
+  const list=sn.list.slice(0,3);
+  const vals=list.map(x=>isG?Math.max(0,x.met):x.score),mx=Math.max(...vals,1e-9);
+  const pickR=sn.pick?sn.pick[0]:-1;
+  let h=`<div class="ch">候補の評価 · ${pairText(sn.k)}</div><div class="cs">${sub}</div>`;
+  list.forEach((x,j)=>{const v=vals[j],sel=x.r===pickR;
+    h+=`<div class="cr${sel?' sel':''}"><span class="cn">${j+1}</span><span class="cv">${chName(x.w)} ${viaText(sn.k,x.r)}</span><span class="cb"><i style="width:${Math.max(4,100*v/mx)}%"></i></span><span class="cx">${v.toFixed(2)}</span>${sel?'<span class="ok">✓</span>':''}</div>`});
+  // the proposed side also shows what the conventional rule would pick here, and the max flow it would lose
+  const showRd=isG&&sn.rdPick&&sn.pick&&sn.rdPick.r!==sn.pick[0];
+  if(showRd){const x=sn.rdPick;
+    h+=`<div class="cr rdp"><span class="cn">従</span><span class="cv">${chName(x.w)} ${viaText(sn.k,x.r)}（従来の選択）</span><span class="cb"><i style="width:${Math.min(100,100*Math.max(0,x.met)/mx)}%"></i></span><span class="cx">${Math.max(0,x.met).toFixed(2)}</span></div>`}
+  if(isG&&!showRd&&sn.pick)h+=`<div class="cr" style="visibility:hidden"><span class="cv">.</span></div>`;
+  if(!sn.pick)h+=`<div style="color:var(--bad);font-size:inherit;line-height:1.4;padding:2px">どの候補にも共通の空き波長なし → 棄却</div>`;
+  return h;
 }
-
-function mapTap(ev,cv){
-  if(!S.tool)return; ev.preventDefault();
-  const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top,w=cv.clientWidth,sc=w/(VIEW.x1-VIEW.x0);
-  const X=x=>(x-VIEW.x0)*sc,Y=y=>(y-VIEW.y0)*sc;
-  if(S.tool==='venue'){let best=-1,bd=1e9;NP.forEach((q,i)=>{const d=Math.hypot(X(q[0])-px,Y(q[1])-py);if(d<bd){bd=d;best=i}});if(bd<28)toggleVenue(best)}
-  else{let best=-1,bd=1e9;for(let l=0;l<TOPO.L;l++){const A=NP[D.links[l].a],B=NP[D.links[l].b];const ax=X(A[0]),ay=Y(A[1]),bx=X(B[0]),by=Y(B[1]);
-      const vx=bx-ax,vy=by-ay,t=Math.max(0,Math.min(1,((px-ax)*vx+(py-ay)*vy)/(vx*vx+vy*vy||1)));const d=Math.hypot(ax+vx*t-px,ay+vy*t-py);if(d<bd){bd=d;best=l}}
-    if(bd<18)toggleCut(best)}
-  sync();
-}
-function drawScissors(c,x,y,s){c.save();c.translate(x,y);c.strokeStyle='#ff8c7e';c.fillStyle='#0e1623';c.lineWidth=1.3;
-  c.beginPath();c.arc(-s*0.45,s*0.55,s*0.32,0,7);c.fill();c.stroke();c.beginPath();c.arc(s*0.45,s*0.55,s*0.32,0,7);c.fill();c.stroke();
-  c.beginPath();c.moveTo(-s*0.3,s*0.3);c.lineTo(s*0.45,-s*0.8);c.moveTo(s*0.3,s*0.3);c.lineTo(-s*0.45,-s*0.8);c.stroke();c.restore()}
-function drawVenue(c,x,y,s,now){c.save();c.translate(x,y);const ph=(now/900)%1;
-  for(const k of [0,0.5]){const q=(ph+k)%1;c.strokeStyle=`rgba(255,196,107,${0.8*(1-q)})`;c.lineWidth=1.2;c.beginPath();c.arc(0,0,s*(0.6+1.6*q),0,7);c.stroke()}
-  c.fillStyle='#ffc46b';c.beginPath();c.arc(0,0,s*0.55,0,7);c.fill();
-  c.font=`700 ${Math.max(7,s*0.9)}px "Geist Mono",monospace`;c.fillStyle='#ffc46b';c.textAlign='center';c.textBaseline='bottom';c.fillText('LIVE',0,-s*1.1);c.restore()}
 
 /* ---------- drawing ---------- */
 const used=(net,l,p)=>net.linkLp[l*W+p]!==null;
@@ -953,7 +933,6 @@ function drawLanes(c,net,X,Y,w,blkLinks){
   for(let p=0;p<W;p++){const off=(p+0.5-W/2)*lw;let any=false;c.beginPath();
     for(let l=0;l<TOPO.L;l++){if(!used(net,l,p))continue;const s=seg[l];any=true;c.moveTo(s.ax+s.nx*off,s.ay+s.ny*off);c.lineTo(s.bx+s.nx*off,s.by+s.ny*off)}
     if(any){c.strokeStyle=`rgb(${WAVE[p]})`;c.lineWidth=lw+0.35;c.stroke()}}
-  for(const l of S.cuts){const s=seg[l];c.strokeStyle='rgba(255,140,126,.9)';c.lineWidth=1.2;c.setLineDash([4,3]);c.beginPath();c.moveTo(s.ax,s.ay);c.lineTo(s.bx,s.by);c.stroke();c.setLineDash([])}
   c.lineCap='round';
 }
 function draw(cv,i){
@@ -971,6 +950,11 @@ function draw(cv,i){
   // links: all established lightpaths as wavelength lanes
   const blkLinks=new Set(net.block?net.block.fullLinks:[]);
   drawLanes(c,net,X,Y,w,blkLinks);
+  // candidates the controller just compared: picked = solid, the other top ones = dashed
+  if(b.snap){const sn=b.snap,top=sn.list.slice(0,3);
+    for(const x of [...top].reverse()){const sel=sn.pick&&x.r===sn.pick[0];const pts=D.cand[sn.k][x.r].n.map(i=>NP[i]);
+      c.strokeStyle=sel?'rgba(124,226,255,.95)':'rgba(246,249,252,.55)';c.lineWidth=sel?2.4:1.2;c.setLineDash(sel?[]:[4,3]);
+      c.beginPath();pts.forEach((q,i)=>i?c.lineTo(X(q[0]),Y(q[1])):c.moveTo(X(q[0]),Y(q[1])));c.stroke();c.setLineDash([])}}
   // control lines: the controller (HUD) reaches out to the middle of each lightpath it sets up
   {const hb=cv.closest('.mapwrap').querySelector('.ctl').getBoundingClientRect(),cb=cv.getBoundingClientRect();
    const inside=hb.top<cb.bottom-2;const ax=inside?hb.right-cb.left-3:6,ay=inside?hb.bottom-cb.top-3:6,now=performance.now();
@@ -995,9 +979,6 @@ function draw(cv,i){
         if(!started){c.moveTo(X(p0[0]),Y(p0[1]));started=true}c.lineTo(X(p1[0]),Y(p1[1]))}acc+=d}
     c.stroke();c.shadowBlur=0}
   c.globalCompositeOperation='source-over';
-  const gs=w>300?9:6;
-  for(const l of S.cuts){const A=NP[D.links[l].a],B=NP[D.links[l].b];drawScissors(c,(X(A[0])+X(B[0]))/2,(Y(A[1])+Y(B[1]))/2,gs)}
-  for(const n of S.venues){const q=NP[n];drawVenue(c,X(q[0]),Y(q[1]),gs*0.8,performance.now())}
   // nodes
   const ends=net.block?D.pairs[net.block.k]:[];
   D.nodes.forEach((n,i)=>{const [x,y]=NP[i];const on=ends.includes(i);
@@ -1015,8 +996,7 @@ function drawGrid(cv,i){
   const rowY=p=>top+p*rh;
   const blk=new Set(net.block?net.block.fullLinks:[]);
   for(let ci=0;ci<cols;ci++){const l=ORDER[ci],x=padL+ci*cw;
-    for(let p=0;p<W;p++){c.fillStyle=used(net,l,p)?`rgba(${WAVE[p]},.8)`:'#18263b';c.fillRect(x+0.5,rowY(p)+0.3,Math.max(1,cw-1),Math.max(0.6,rh-0.6))}
-    if(S.cuts.has(l)){c.fillStyle='rgba(255,140,126,.35)';c.fillRect(x,top,cw,h-top-4)}}
+    for(let p=0;p<W;p++){c.fillStyle=used(net,l,p)?`rgba(${WAVE[p]},.8)`:'#18263b';c.fillRect(x+0.5,rowY(p)+0.3,Math.max(1,cw-1),Math.max(0.6,rh-0.6))}}
   c.globalCompositeOperation='lighter';
   for(const f of b.flash){c.fillStyle=`rgba(255,255,255,${0.9*(1-f.a)})`;for(const l of f.l){const x=padL+colOf.get(l)*cw;c.fillRect(x+0.5,rowY(f.p)+0.3,Math.max(1,cw-1),Math.max(0.6,rh-0.6))}}
   c.globalCompositeOperation='source-over';
@@ -1052,10 +1032,7 @@ function shell(){
       <div class="cond" id="condbox">
       <div class="dh"><span class="eyebrow">条件を変更</span><button class="b sm" id="dlg-x">閉じる</button></div>
       <div class="seg">${LOADS.map(l=>`<button class="b" data-load="${l.id}">${l.name}<small>負荷：${l.A}</small></button>`).join('')}</div>
-      <div class="seg"><button class="b ev" id="t-cut">✂ ハサミ<small>リンクをタップで切断・復旧</small></button><button class="b ev" id="t-venue">◉ ライブ会場<small>都市をタップ（3か所まで）</small></button></div>
-      <div class="seg clr"><button class="b sm" id="clr-cut">リンクをすべて復旧</button><button class="b sm" id="clr-venue">会場をすべて撤去</button></div>
       </div>
-      <p class="foot" id="toolhint"></p>
     </div>
    </div>
   </div>
@@ -1067,29 +1044,20 @@ function shell(){
   $('#dlg-x').onclick=closeDlg;
   dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});   // tap outside the panel
   // wide screens (iPad, PC): conditions sit in the side panel; narrow screens: they open as a popup
-  const mq=matchMedia('(max-width:819px)'),place=()=>{if(mq.matches)$('#dlgbody').appendChild($('#condbox'));else{closeDlg();$('.ctrl').insertBefore($('#condbox'),$('#toolhint'))}};
+  const mq=matchMedia('(max-width:819px)'),place=()=>{if(mq.matches)$('#dlgbody').appendChild($('#condbox'));else{closeDlg();$('.ctrl').appendChild($('#condbox'))}};
   if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);place();
   // result strip at the end of a race (replaces the play row; nothing is covered)
   $('#res-again').onclick=()=>{start();S.paused=false;sync()};   // after a result, restart and run right away
   $('#res-cond').onclick=()=>{if(mq.matches&&dlg.showModal)dlg.showModal()};
   const fitDock=()=>{const narrow=mq.matches,h=narrow?$('#dock').offsetHeight:0;document.body.style.paddingBottom=narrow?(h+8)+'px':'';document.documentElement.style.setProperty('--dockh',h+'px')};
   if(window.ResizeObserver)new ResizeObserver(fitDock).observe($('#dock'));fitDock();
-  // picking a map tool closes the dialog so the map can be tapped
-  $('#t-cut').onclick=()=>{S.tool=S.tool==='cut'?null:'cut';if(S.tool)closeDlg();sync()};
-  $('#t-venue').onclick=()=>{S.tool=S.tool==='venue'?null:'venue';if(S.tool)closeDlg();sync()};
-  $('#toolhint').onclick=()=>{S.tool=null;sync()};
-  $('#clr-cut').onclick=()=>{for(const l of [...S.cuts])toggleCut(l);sync()};
-  $('#clr-venue').onclick=()=>{S.venues=[];S.race.setVenues(S.venues);sync()};
-  for(const k of KEYS)$('#cv-'+k).addEventListener('pointerdown',ev=>mapTap(ev,$('#cv-'+k)));
   $('#again').onclick=()=>{start();S.paused=true;sync()};
   $('#play').onclick=()=>{S.paused=!S.paused;sync()};
   document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();S.paused=!S.paused;sync()}});
   sync();
 }
 function sync(){document.querySelectorAll('[data-load]').forEach(b=>b.setAttribute('aria-pressed',S.load.id===b.dataset.load));
-  $('#t-cut').setAttribute('aria-pressed',S.tool==='cut');$('#clr-cut').disabled=!S.cuts.size;$('#clr-venue').disabled=!S.venues.length;$('#clr-cut').textContent=`リンクをすべて復旧（${S.cuts.size}）`;$('#clr-venue').textContent=`会場をすべて撤去（${S.venues.length}）`;$('#t-venue').setAttribute('aria-pressed',S.tool==='venue');
-  $('#toolhint').textContent=S.tool==='cut'?`✂ ハサミ：どちらかの地図でリンクをタップすると、両方で切れます（もう一度で復旧）。切断中：${S.cuts.size}本　［ここをタップで終了］`:S.tool==='venue'?`◉ ライブ会場：どちらかの地図で都市をタップして設置（もう一度で撤去）。会場の都市に要求の4割が集中します。設置中：${S.venues.length}か所　［ここをタップで終了］`:'';
-  document.querySelectorAll('canvas.map').forEach(c=>c.style.cursor=S.tool?'crosshair':'default');$('#play').textContent=S.paused?'▶ 再生':'■ 一時停止';$('#play').setAttribute('aria-pressed',S.paused)}
+  $('#play').textContent=S.paused?'▶ 再生':'■ 一時停止';$('#play').setAttribute('aria-pressed',S.paused)}
 function ui(){
   const R=S.race,[r,g]=R.nets;
   KEYS.forEach((k,i)=>{const net=R.nets[i];$('#n-'+k).textContent=net.accepted;
@@ -1099,7 +1067,7 @@ function ui(){
     const el=$('#st-'+k);if(el.dataset.v!==st){el.innerHTML=st;el.dataset.v=st}});
   let msg='';
   if(S.paused&&!R.finished())msg=R.t===0?'<span style="color:var(--warm)">「▶ 再生」を押すと始まります。</span>':'<span style="color:var(--warm)">■ 一時停止中</span>';
-  const done=R.finished();if(S.done!==done){S.done=done;$('.ctrl').classList.toggle('done',done);if(done){$('#res-m').innerHTML=resultText();if(S.tool){S.tool=null;sync()}}}
+  const done=R.finished();if(S.done!==done){S.done=done;$('.ctrl').classList.toggle('done',done);if(done)$('#res-m').innerHTML=resultText()}
   $('#banner').innerHTML=msg;
 }
 function resultText(){
@@ -1113,10 +1081,11 @@ function frame(now){
   const dt=Math.min(0.1,(now-last)/1000)||0;last=now;
   const R=S.race;
   if(!S.paused&&!R.finished()){
+    if(now-S.snapAt>1400){R.wantDetail=true;S.snapAt=now}   // refresh the candidate panel about every 1.4 s
     R.advance(R.t+dt*SPEED/SEC_PER_UNIT,10,()=>performance.now());
   }
   if(!S.paused)for(const b of S.sides){b.streaks.forEach(s=>s.a+=dt*1.3);b.streaks=b.streaks.filter(s=>s.a<1);b.flash.forEach(f=>f.a+=dt*1.5);b.flash=b.flash.filter(f=>f.a<1)}
-  KEYS.forEach((k,i)=>{draw($('#cv-'+k),i);const b=S.sides[i];if(b.logDirty){b.logDirty=false;$('#cd-'+k).innerHTML=logHTML(i)}drawGrid($('#gr-'+k),i)});
+  KEYS.forEach((k,i)=>{draw($('#cv-'+k),i);const b=S.sides[i];if(b.snapNew){b.snapNew=false;$('#cd-'+k).innerHTML=candHTML(i)}drawGrid($('#gr-'+k),i)});
   if(now-lastUI>120){lastUI=now;ui()}
   requestAnimationFrame(frame);
 }
